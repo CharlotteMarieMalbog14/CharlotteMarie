@@ -3,7 +3,7 @@ import { Bell, CalendarDays, ChevronDown, Search, Users } from 'lucide-react'
 export default function ProjectMockup({ projectId, large = false }) {
   if (projectId === 'nexahr') {
     return (
-      <div className={`mockup mockup-nexahr ${large ? 'mockup-large' : ''}`} aria-label="NexaHR concept dashboard mockup">
+      <div className={`mockup mockup-nexahr ${large ? 'mockup-large' : ''}`} aria-label="NexaHR static dashboard mockup">
         <div className="mock-sidebar">
           <div className="mock-mark">N</div>
           <span /><span /><span /><span />
@@ -32,7 +32,7 @@ export default function ProjectMockup({ projectId, large = false }) {
 
   if (projectId === 'medisched') {
     return (
-      <div className={`mockup mockup-medisched ${large ? 'mockup-large' : ''}`} aria-label="MediSched concept dashboard mockup">
+      <div className={`mockup mockup-medisched ${large ? 'mockup-large' : ''}`} aria-label="MediSched static dashboard mockup">
         <div className="med-sidebar">
           <div className="mock-mark">M</div>
           <span /><span /><span /><span />
@@ -60,7 +60,7 @@ export default function ProjectMockup({ projectId, large = false }) {
   }
 
   return (
-    <div className={`mockup mockup-stockflow ${large ? 'mockup-large' : ''}`} aria-label="StockFlow concept dashboard mockup">
+    <div className={`mockup mockup-stockflow ${large ? 'mockup-large' : ''}`} aria-label="StockFlow static dashboard mockup">
       <div className="mock-sidebar">
         <div className="mock-mark">S</div>
         <span /><span /><span /><span />

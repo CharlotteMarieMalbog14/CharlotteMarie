@@ -12,16 +12,16 @@ export default function ProjectCard({ project, index }) {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.65, delay: index * 0.08 }}
     >
-      <Link className="project-visual" to={`/projects/${project.id}`} aria-label={`View ${project.title} case study`}>
-        <div className="visual-label"><span>PROJECT {project.number}</span><span>{project.status}</span></div>
+      <Link className="project-visual" to={`/projects/${project.id}`} aria-label={`View ${project.title} project details`}>
+        <div className="visual-label"><span>PROJECT {project.number}</span></div>
         <ProjectMockup projectId={project.id} />
       </Link>
       <div className="project-info">
-        <div className="project-meta"><span>{project.category}</span><span>{project.status}</span></div>
+        <div className="project-meta"><span>{project.category}</span></div>
         <h3>{project.title}</h3>
         <p>{project.shortDescription}</p>
         <div className="tag-row">{project.previewStack.slice(0, 4).map(tag => <span key={tag}>{tag}</span>)}</div>
-        <Link className="text-link" to={`/projects/${project.id}`}>View Case Study <ArrowUpRight size={17} /></Link>
+        <Link className="text-link" to={`/projects/${project.id}`}>Explore Project <ArrowUpRight size={17} /></Link>
       </div>
     </motion.article>
   )

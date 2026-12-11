@@ -38,6 +38,8 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="hero-glow" />
+        <div className="hero-cloud hero-cloud--mid" aria-hidden="true" />
+        <div className="hero-cloud hero-cloud--low" aria-hidden="true" />
         <div className="container hero-grid">
           <div className="hero-copy">
             <motion.div className="eyebrow" initial="hidden" animate="visible" variants={reveal} custom={0.05}>
@@ -47,7 +49,7 @@ export default function Home() {
               Building digital experiences with <em>purpose, creativity,</em> and code.
             </motion.h1>
             <motion.p className="hero-intro" initial="hidden" animate="visible" variants={reveal} custom={0.24}>
-              Hi, I&apos;m Charlotte Marie Malbog, a fourth-year Information Technology student passionate about frontend development and modern web technologies.
+              Hi, I&apos;m Charlotte Marie Malbog, a third-year Information Technology student passionate about frontend development and modern web technologies.
             </motion.p>
             <motion.p className="hero-intro secondary" initial="hidden" animate="visible" variants={reveal} custom={0.32}>
               I enjoy creating clean, responsive, and intuitive interfaces while continuously developing my skills in web development and software design.
@@ -92,8 +94,7 @@ export default function Home() {
       <section className="section projects-section" id="projects">
         <div className="container">
           <motion.div className="section-heading split-heading" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}>
-            <div><span className="section-kicker">02 / Selected work</span><h2>Concept projects</h2></div>
-            <p>Academic and self-directed concepts exploring practical digital solutions.</p>
+            <div><span className="section-kicker">02 / Selected work</span><h2>Selected projects</h2></div>
           </motion.div>
           <div className="project-grid">
             {projects.map((project, index) => <ProjectCard key={project.id} project={project} index={index} />)}
@@ -140,7 +141,7 @@ export default function Home() {
               <span>Present</span>
               <h3>Bachelor of Science in Information Technology</h3>
               <p>Cavite State University – Bacoor City Campus</p>
-              <small>Fourth Year Student</small>
+              <small>Third Year Student</small>
             </motion.article>
             <motion.article
               className="timeline-item"
@@ -152,8 +153,8 @@ export default function Home() {
               <div className="timeline-dot" />
               <span>Academic development</span>
               <h3>Academic Projects</h3>
-              <p>Concept planning and interface development for inventory, HR, and appointment systems.</p>
-              <small>Visual concepts: inventory, HR, and appointment scheduling.</small>
+              <p>Project planning and interface development for inventory, HR, and appointment systems.</p>
+              <small>Interface previews: inventory, HR, and appointment scheduling.</small>
             </motion.article>
           </motion.div>
         </div>
@@ -167,7 +168,7 @@ export default function Home() {
             <p>I&apos;m always open to connecting with fellow developers, exploring new ideas, and learning through meaningful opportunities.</p>
             <div className="contact-links">
               <a href="mailto:Charlottemarie.malbog@cvsu.edu.ph"><Mail size={18} /><span><small>Email</small>Charlottemarie.malbog@cvsu.edu.ph</span></a>
-              <a href="https://github.com/CharlotteMarieMalbog14/CharlotteMarie" target="_blank" rel="noreferrer"><ExternalLink size={18} /><span><small>GitHub source</small>CharlotteMarie / portfolio</span></a>
+              <a href="https://github.com/CharlotteMarieMalbog14" target="_blank" rel="noreferrer"><ExternalLink size={18} /><span><small>GitHub profile</small>CharlotteMarieMalbog14</span></a>
             </div>
           </motion.div>
 

@@ -5,12 +5,12 @@ A responsive personal portfolio built with React and Vite.
 ## What is included
 
 - Home, skills, education, and contact sections
-- Three project concept case studies with visual interface mockups
+- Three project pages with static interface mockups
 - Responsive navigation and page transitions
 - Reduced-motion support
 - Client-side contact form validation
 
-The project case studies are concept previews, not completed inventory, HR, or appointment applications. Their Django/MySQL workflows are proposed and are not connected to a backend. The contact form does not deliver messages; use the email link on the site.
+The project pages show static interface previews, not completed inventory, HR, or appointment applications. Their Django/MySQL workflows are proposed and are not connected to a backend. The contact form does not deliver messages; use the email link on the site.
 
 ## Tech
 
