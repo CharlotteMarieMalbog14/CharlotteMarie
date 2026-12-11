@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Braces, Database, Globe, Mail, Send } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Braces, Database, ExternalLink, Mail, Send } from 'lucide-react'
 import ProjectCard from '../components/ProjectCard'
 import { projects } from '../data/projects'
 
@@ -21,9 +21,9 @@ export default function Home() {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
     const nextErrors = {}
-    ;['name', 'email', 'subject', 'message'].forEach(field => {
-      if (!String(data.get(field) || '').trim()) nextErrors[field] = 'This field is required.'
-    })
+      ;['name', 'email', 'subject', 'message'].forEach(field => {
+        if (!String(data.get(field) || '').trim()) nextErrors[field] = 'This field is required.'
+      })
     if (data.get('email') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.get('email')))) {
       nextErrors.email = 'Enter a valid email address.'
     }
@@ -55,6 +55,7 @@ export default function Home() {
             <motion.div className="hero-actions" initial="hidden" animate="visible" variants={reveal} custom={0.42}>
               <a className="button button-primary" href="#projects">Explore My Work <ArrowUpRight size={17} /></a>
               <a className="button button-secondary" href="#contact">Get in Touch</a>
+              <a className="button button-secondary" href="https://github.com/CharlotteMarieMalbog14/CharlotteMarie" target="_blank" rel="noreferrer"><ExternalLink size={16} /> View Source</a>
             </motion.div>
             <motion.p className="tagline" initial="hidden" animate="visible" variants={reveal} custom={0.5}>
               Learning, creating, and turning ideas into digital experiences.
@@ -62,7 +63,7 @@ export default function Home() {
           </div>
 
         </div>
-        <a className="scroll-indicator" href="#about" aria-label="Scroll to about section"><span>SCROLL</span><ArrowDown size={14}/></a>
+        <a className="scroll-indicator" href="#about" aria-label="Scroll to about section"><span>SCROLL</span><ArrowDown size={14} /></a>
       </section>
 
       <section className="section about-section" id="about">
@@ -108,9 +109,9 @@ export default function Home() {
           </motion.div>
           <div className="skill-groups">
             {[
-              { title: 'Frontend', icon: <Braces size={20}/>, items: ['HTML5', 'CSS3', 'JavaScript'] },
-              { title: 'Backend', icon: <Braces size={20}/>, items: ['Python', 'Django'] },
-              { title: 'Database', icon: <Database size={20}/>, items: ['MySQL'] },
+              { title: 'Frontend', icon: <Braces size={20} />, items: ['HTML', 'CSS', 'JavaScript'] },
+              { title: 'Backend', icon: <Braces size={20} />, items: ['Python', 'Django'] },
+              { title: 'Database', icon: <Database size={20} />, items: ['MySQL'] },
             ].map((group, index) => (
               <motion.article className="skill-card" key={group.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.08 }}>
                 <div className="skill-card-head">{group.icon}<span>{group.title}</span></div>
@@ -128,32 +129,33 @@ export default function Home() {
             <h2>Education &amp; growth.</h2>
           </motion.div>
           <motion.div className="timeline" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }} variants={reveal}>
-            <article className="timeline-item current">
+            <motion.article
+              className="timeline-item current"
+              initial={{ opacity: 0, x: -18 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            >
               <div className="timeline-dot" />
               <span>Present</span>
               <h3>Bachelor of Science in Information Technology</h3>
               <p>Cavite State University – Bacoor City Campus</p>
               <small>Fourth Year Student</small>
-            </article>
-            <article className="timeline-item">
+            </motion.article>
+            <motion.article
+              className="timeline-item"
+              initial={{ opacity: 0, x: -18 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            >
               <div className="timeline-dot" />
               <span>Academic development</span>
               <h3>Academic Projects</h3>
               <p>Concept planning and interface development for inventory, HR, and appointment systems.</p>
-              <small>Details can be updated when available.</small>
-            </article>
+              <small>Visual concepts: inventory, HR, and appointment scheduling.</small>
+            </motion.article>
           </motion.div>
-        </div>
-        <div className="container editable-grid">
-          {[
-            ['Relevant coursework', 'Add course details'],
-            ['Internship experience', 'Not yet available'],
-            ['Certifications', 'None provided'],
-            ['Workshops', 'Add workshop details'],
-            ['Achievements', 'Add achievements'],
-          ].map(([title, text]) => (
-            <article className="editable-card" key={title}><span>{title}</span><p>{text}</p></article>
-          ))}
         </div>
       </section>
 
@@ -164,20 +166,19 @@ export default function Home() {
             <h2>Let&apos;s connect and create something meaningful.</h2>
             <p>I&apos;m always open to connecting with fellow developers, exploring new ideas, and learning through meaningful opportunities.</p>
             <div className="contact-links">
-              <a href="mailto:Charlottemarie.malbog@cvsu.edu.ph"><Mail size={18}/><span><small>Email</small>Charlottemarie.malbog@cvsu.edu.ph</span></a>
-              <a href="https://github.com/charlottemariemalbog" target="_blank" rel="noreferrer"><Globe size={18}/><span><small>GitHub</small>github.com/charlottemariemalbog</span></a>
-              <div><Globe size={18}/><span><small>LinkedIn</small>Placeholder</span></div>
+              <a href="mailto:Charlottemarie.malbog@cvsu.edu.ph"><Mail size={18} /><span><small>Email</small>Charlottemarie.malbog@cvsu.edu.ph</span></a>
+              <a href="https://github.com/CharlotteMarieMalbog14/CharlotteMarie" target="_blank" rel="noreferrer"><ExternalLink size={18} /><span><small>GitHub source</small>CharlotteMarie / portfolio</span></a>
             </div>
           </motion.div>
 
           <motion.form className="contact-form" onSubmit={handleSubmit} noValidate initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <div className="form-row">
-              <label>Full Name<input name="name" type="text" placeholder="Your name" aria-invalid={!!errors.name}/>{errors.name && <small>{errors.name}</small>}</label>
-              <label>Email<input name="email" type="email" placeholder="you@example.com" aria-invalid={!!errors.email}/>{errors.email && <small>{errors.email}</small>}</label>
+              <label>Full Name<input name="name" type="text" placeholder="Your name" aria-invalid={!!errors.name} />{errors.name && <small>{errors.name}</small>}</label>
+              <label>Email<input name="email" type="email" placeholder="you@example.com" aria-invalid={!!errors.email} />{errors.email && <small>{errors.email}</small>}</label>
             </div>
-            <label>Subject<input name="subject" type="text" placeholder="What would you like to discuss?" aria-invalid={!!errors.subject}/>{errors.subject && <small>{errors.subject}</small>}</label>
-            <label>Message<textarea name="message" rows="5" placeholder="Tell me about your idea..." aria-invalid={!!errors.message}/>{errors.message && <small>{errors.message}</small>}</label>
-            <button className="button button-primary" type="submit">Send Message <Send size={16}/></button>
+            <label>Subject<input name="subject" type="text" placeholder="What would you like to discuss?" aria-invalid={!!errors.subject} />{errors.subject && <small>{errors.subject}</small>}</label>
+            <label>Message<textarea name="message" rows="5" placeholder="Tell me about your idea..." aria-invalid={!!errors.message} />{errors.message && <small>{errors.message}</small>}</label>
+            <button className="button button-primary" type="submit">Send Message <Send size={16} /></button>
             {submitted && <p className="form-feedback" role="status">Thanks. Your message is prepared, but this form is not connected to a delivery service yet.</p>}
           </motion.form>
         </div>

@@ -1,4 +1,4 @@
-import { ArrowUp, Globe, Mail } from 'lucide-react'
+import { ArrowUp, ExternalLink, Mail } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 export default function Footer() {
@@ -11,7 +11,7 @@ export default function Footer() {
           <span>BSIT Student</span>
         </div>
         <div className="footer-socials">
-          <a href="https://github.com/charlottemariemalbog" target="_blank" rel="noreferrer" aria-label="GitHub"><Globe size={18} /></a>
+          <a href="https://github.com/CharlotteMarieMalbog14/CharlotteMarie" target="_blank" rel="noreferrer" aria-label="GitHub source repository"><ExternalLink size={18} /></a>
           <a href="mailto:Charlottemarie.malbog@cvsu.edu.ph" aria-label="Email"><Mail size={18} /></a>
           <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top"><ArrowUp size={18} /></button>
         </div>

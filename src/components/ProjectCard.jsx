@@ -20,7 +20,7 @@ export default function ProjectCard({ project, index }) {
         <div className="project-meta"><span>{project.category}</span><span>{project.status}</span></div>
         <h3>{project.title}</h3>
         <p>{project.shortDescription}</p>
-        <div className="tag-row">{project.stack.slice(0, 4).map(tag => <span key={tag}>{tag}</span>)}</div>
+        <div className="tag-row">{project.previewStack.slice(0, 4).map(tag => <span key={tag}>{tag}</span>)}</div>
         <Link className="text-link" to={`/projects/${project.id}`}>View Case Study <ArrowUpRight size={17} /></Link>
       </div>
     </motion.article>

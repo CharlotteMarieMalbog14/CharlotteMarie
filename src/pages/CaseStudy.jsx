@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Globe } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import ProjectMockup from '../components/ProjectMockup'
@@ -35,9 +35,9 @@ export default function CaseStudy() {
           <div>
             <h2>{project.shortDescription}</h2>
             <div className="case-facts">
-              <div><span>Role</span><strong>Frontend Developer / Designer</strong></div>
+              <div><span>Scope</span><strong>Static interface concept</strong></div>
               <div><span>Status</span><strong>{project.status}</strong></div>
-              <div><span>Type</span><strong>Academic concept</strong></div>
+              <div><span>Data</span><strong>Illustrative UI content</strong></div>
             </div>
           </div>
         </div>
@@ -73,7 +73,16 @@ export default function CaseStudy() {
               ['Application', 'Planned Django logic'],
               ['Database', 'MySQL records'],
             ].map(([label, detail], i) => (
-              <div className="workflow-step" key={label}><span>{String(i + 1).padStart(2, '0')}</span><strong>{label}</strong><p>{detail}</p></div>
+              <motion.div
+                className="workflow-step"
+                key={label}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.45, delay: i * 0.08 }}
+              >
+                <span>{String(i + 1).padStart(2, '0')}</span><strong>{label}</strong><p>{detail}</p>
+              </motion.div>
             ))}
           </div>
         </div>
@@ -86,7 +95,15 @@ export default function CaseStudy() {
             <div className="interface-main"><ProjectMockup projectId={project.id} large /></div>
             <div className="interface-detail">
               {project.features.slice(0, 3).map((feature, i) => (
-                <article key={feature}><span>{String(i + 1).padStart(2, '0')}</span><div><strong>{feature}</strong><p>A proposed interface for clear, efficient interaction.</p></div></article>
+                <motion.article
+                  key={feature}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.35 }}
+                  transition={{ duration: 0.45, delay: i * 0.08 }}
+                >
+                  <span>{String(i + 1).padStart(2, '0')}</span><div><strong>{feature}</strong><p>A proposed interface for clear, efficient interaction.</p></div>
+                </motion.article>
               ))}
             </div>
           </div>
@@ -95,19 +112,22 @@ export default function CaseStudy() {
 
       <section className="case-section tech-section">
         <div className="container tech-grid">
-          <div><span className="section-kicker">06 / Technology</span><h2>Tools and stack</h2></div>
-          <div className="tech-list">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
-          <div className="development-role"><span>Development role</span><p>As the primary frontend developer and designer for this concept, I would be responsible for translating requirements into accessible, responsive interfaces and connecting them with Django-based application logic.</p></div>
+          <div><span className="section-kicker">06 / Technology</span><h2>Preview implementation</h2></div>
+          <div className="tech-stack-groups">
+            <div><span>Used in this preview</span><div className="tech-list">{project.previewStack.map(tag => <span key={tag}>{tag}</span>)}</div></div>
+            <div><span>Planned application stack (not implemented)</span><div className="tech-list">{project.plannedStack.map(tag => <span key={tag}>{tag}</span>)}</div></div>
+          </div>
+          <div className="development-role"><span>Preview scope</span><p>This is a static interface concept with illustrative screen data. Authentication, saved records, and backend processing are not connected.</p></div>
         </div>
       </section>
 
       <section className="case-status">
         <div className="container status-row">
           <div><span>Project status</span><strong>{project.status}</strong></div>
-          <p>This project is presented as a concept and is not yet a completed application.</p>
+          <p>This page previews the interface concept; it is not a completed or working application.</p>
           <div className="status-links">
-            <a href="https://github.com/charlottemariemalbog" target="_blank" rel="noreferrer"><Globe size={16}/> GitHub</a>
-            <span>Live demo unavailable</span>
+            <a href={project.sourceUrl} target="_blank" rel="noreferrer"><ExternalLink size={16}/> Source repository</a>
+            <span>Working application not available</span>
           </div>
         </div>
       </section>

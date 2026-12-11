@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 
 const links = [
@@ -11,11 +11,42 @@ const links = [
   ['Contact', '/#contact'],
 ]
 
+const sectionLinks = links.filter(([, to]) => to.includes('#'))
+
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('home')
   const location = useLocation()
 
   useEffect(() => setOpen(false), [location.pathname, location.hash])
+
+  useEffect(() => {
+    if (location.pathname !== '/') {
+      setActiveSection(null)
+      return
+    }
+
+    const updateActiveSection = () => {
+      let active = 'home'
+
+      sectionLinks.forEach(([, to]) => {
+        const sectionId = to.slice(to.indexOf('#') + 1)
+        const section = document.getElementById(sectionId)
+        if (section && section.getBoundingClientRect().top <= 110) active = sectionId
+      })
+
+      setActiveSection(active)
+    }
+
+    window.addEventListener('scroll', updateActiveSection, { passive: true })
+    window.addEventListener('resize', updateActiveSection)
+    updateActiveSection()
+
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection)
+      window.removeEventListener('resize', updateActiveSection)
+    }
+  }, [location.pathname])
 
   useEffect(() => {
     if (!location.hash) return
@@ -36,21 +67,15 @@ export default function Navbar() {
         <nav className={open ? 'nav-links is-open' : 'nav-links'} aria-label="Primary navigation">
           {links.map(([label, to]) => (
             to.includes('#') ? (
-              <a key={label} href={to} className="nav-link" onClick={() => setOpen(false)}>{label}</a>
+              <a key={label} href={to} className={`nav-link${activeSection === to.slice(to.indexOf('#') + 1) ? ' active' : ''}`} onClick={() => setOpen(false)}>{label}</a>
             ) : (
-              <NavLink key={label} to={to} end className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+              <NavLink key={label} to={to} end className={({ isActive }) => `nav-link${isActive && activeSection === 'home' ? ' active' : ''}`}>
                 {label}
               </NavLink>
             )
           ))}
-          <a className="nav-cta mobile-only" href="mailto:Charlottemarie.malbog@cvsu.edu.ph">
-            Let&apos;s Talk <ArrowUpRight size={15} />
-          </a>
         </nav>
 
-        <a className="nav-cta desktop-only" href="mailto:Charlottemarie.malbog@cvsu.edu.ph">
-          Let&apos;s Talk <ArrowUpRight size={15} />
-        </a>
         <button className="menu-button" type="button" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle navigation">
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
