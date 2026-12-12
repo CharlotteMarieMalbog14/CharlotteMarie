@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Braces, Database, ExternalLink, Mail, Send } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Award, Braces, CalendarDays, Database, ExternalLink, Mail, Send, ShieldCheck } from 'lucide-react'
 import ProjectCard from '../components/ProjectCard'
+import { credentials } from '../data/credentials'
 import { projects } from '../data/projects'
 
 const reveal = {
@@ -157,6 +158,46 @@ export default function Home() {
               <small>Interface previews: inventory, HR, and appointment scheduling.</small>
             </motion.article>
           </motion.div>
+        </div>
+        <div className="container credential-block">
+          <motion.div className="section-heading credential-heading" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}>
+            <span className="section-kicker">Credentials &amp; learning</span>
+            <h2>Recognized skills. <em>Curiosity in practice.</em></h2>
+            <p>Certifications and learning events, presented with the exact titles and dates shown on the credentials.</p>
+          </motion.div>
+          <div className="credential-grid">
+            {credentials.map((credential, index) => {
+              const CredentialIcon = credential.icon === 'award'
+                ? Award
+                : credential.icon === 'shield'
+                  ? ShieldCheck
+                  : CalendarDays
+
+              return (
+                <motion.article
+                  className={`credential-card ${credential.accent}`}
+                  key={credential.id}
+                  initial={{ opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.55, delay: index * 0.08 }}
+                >
+                  <div className="credential-card-top">
+                    <span className="credential-icon"><CredentialIcon size={20} /></span>
+                    <span className="credential-kind">{credential.kind}</span>
+                  </div>
+                  <p className="credential-issuer">{credential.issuer}</p>
+                  <h3>{credential.title}</h3>
+                  <div className="credential-details">
+                    <div><span>Issued</span><strong>{credential.issued}</strong></div>
+                    {credential.validity
+                      ? <div><span>Validity</span><strong>{credential.validity}</strong></div>
+                      : <div><span>Format</span><strong>{credential.details}</strong></div>}
+                  </div>
+                </motion.article>
+              )
+            })}
+          </div>
         </div>
       </section>
 

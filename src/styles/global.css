@@ -155,6 +155,25 @@ a { color: inherit; text-decoration: none; }
 .timeline-item h3 { margin: 11px 0 6px; font-family: 'Space Grotesk'; font-size: 20px; }
 .timeline-item p { margin: 0; color: var(--muted); font-size: 13px; }
 .timeline-item small { display: block; margin-top: 10px; color: #777582; font-size: 11px; }
+.credential-block { margin-top: 84px; }
+.credential-heading { max-width: 720px; }
+.credential-heading h2 { font-size: clamp(32px, 3.5vw, 46px); }
+.credential-heading p { max-width: 580px; margin: 14px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.credential-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 34px; }
+.credential-card { position: relative; display: flex; min-height: 290px; flex-direction: column; padding: 24px; overflow: hidden; border: 1px solid var(--border); border-radius: 18px; background: rgba(255,255,255,.82); box-shadow: 0 12px 32px rgba(45,109,142,.07); }
+.credential-card::before { content: ''; position: absolute; top: 0; left: 24px; right: 24px; height: 3px; border-radius: 0 0 3px 3px; background: var(--credential-accent, var(--violet)); }
+.credential-blue { --credential-accent: #327fa4; }
+.credential-violet { --credential-accent: #8062b8; }
+.credential-rose { --credential-accent: #ba718c; }
+.credential-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.credential-icon { width: 42px; height: 42px; display: grid; flex: 0 0 auto; place-items: center; border: 1px solid color-mix(in srgb, var(--credential-accent) 28%, white); border-radius: 13px; background: color-mix(in srgb, var(--credential-accent) 9%, white); color: var(--credential-accent); }
+.credential-kind { border: 1px solid var(--border); border-radius: 999px; padding: 7px 10px; color: var(--muted); background: #f7fbfe; font-size: 9px; font-weight: 600; letter-spacing: .04em; text-align: center; }
+.credential-issuer { margin: 22px 0 8px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.credential-card h3 { margin: 0; color: var(--text); font-family: 'Quicksand', sans-serif; font-size: 19px; line-height: 1.35; }
+.credential-details { display: grid; gap: 10px; margin-top: auto; padding-top: 22px; }
+.credential-details div { display: flex; flex-direction: column; gap: 4px; padding-top: 10px; border-top: 1px solid var(--border); }
+.credential-details span { color: var(--muted); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
+.credential-details strong { color: var(--text); font-size: 11px; font-weight: 600; }
 .editable-grid { display: grid; grid-template-columns: repeat(5,1fr); margin-top: 65px; border: 1px solid var(--border); }
 .editable-card { min-height: 130px; padding: 20px; border-right: 1px solid var(--border); }
 .editable-card:last-child { border-right: 0; }
@@ -279,6 +298,7 @@ a { color: inherit; text-decoration: none; }
   .editable-grid { grid-template-columns: repeat(3,1fr); }
   .editable-card:nth-child(3) { border-right: 0; }
   .editable-card:nth-child(n+4) { border-top: 1px solid var(--border); }
+  .credential-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
 
 @media (max-width: 768px) {
@@ -308,6 +328,9 @@ a { color: inherit; text-decoration: none; }
   .mockup { left: 7%; right: 7%; }
   .skill-groups { grid-template-columns: 1fr; }
   .experience-grid { grid-template-columns: 1fr; gap: 40px; }
+  .credential-block { margin-top: 62px; }
+  .credential-grid { grid-template-columns: 1fr; }
+  .credential-card { min-height: 260px; }
   .editable-grid { grid-template-columns: 1fr 1fr; }
   .editable-card { border-bottom: 1px solid var(--border); }
   .editable-card:nth-child(2n) { border-right: 0; }
