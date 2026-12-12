@@ -1,3 +1,7 @@
+import tesdaCertificate from '../assets/certificates/tesda-css-nc-ii.png'
+import cloudIotCertificate from '../assets/certificates/cloud-iot-cybersecurity.png'
+import cybersecurityEssentialsCertificate from '../assets/certificates/cybersecurity-essentials.png'
+
 export const credentials = [
   {
     id: 'tesda-css-nc-ii',
@@ -8,6 +12,7 @@ export const credentials = [
     validity: 'Valid through June 1, 2029',
     icon: 'award',
     accent: 'credential-blue',
+    image: tesdaCertificate,
   },
   {
     id: 'cloud-iot-cybersecurity-webinar',
@@ -18,6 +23,7 @@ export const credentials = [
     details: '1-hour online webinar · Google Meet',
     icon: 'shield',
     accent: 'credential-violet',
+    image: cloudIotCertificate,
   },
   {
     id: 'cybersecurity-essentials-webinar',
@@ -28,5 +34,6 @@ export const credentials = [
     details: '1-hour webinar · Google Meet',
     icon: 'calendar',
     accent: 'credential-rose',
+    image: cybersecurityEssentialsCertificate,
   },
 ]

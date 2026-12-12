@@ -163,7 +163,7 @@ export default function Home() {
           <motion.div className="section-heading credential-heading" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={reveal}>
             <span className="section-kicker">Credentials &amp; learning</span>
             <h2>Recognized skills. <em>Curiosity in practice.</em></h2>
-            <p>Certifications and learning events, presented with the exact titles and dates shown on the credentials.</p>
+            <p>Certifications and learning events, presented with the exact titles and dates shown on the credentials. Scans are redacted for privacy.</p>
           </motion.div>
           <div className="credential-grid">
             {credentials.map((credential, index) => {
@@ -194,6 +194,16 @@ export default function Home() {
                       ? <div><span>Validity</span><strong>{credential.validity}</strong></div>
                       : <div><span>Format</span><strong>{credential.details}</strong></div>}
                   </div>
+                  <a
+                    className="credential-preview"
+                    href={credential.image}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Open redacted ${credential.title} certificate`}
+                  >
+                    <img src={credential.image} alt={`${credential.title} certificate scan, redacted for privacy`} loading="lazy" />
+                    <span>View redacted certificate <ExternalLink size={14} /></span>
+                  </a>
                 </motion.article>
               )
             })}

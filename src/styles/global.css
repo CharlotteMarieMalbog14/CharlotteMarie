@@ -174,6 +174,10 @@ a { color: inherit; text-decoration: none; }
 .credential-details div { display: flex; flex-direction: column; gap: 4px; padding-top: 10px; border-top: 1px solid var(--border); }
 .credential-details span { color: var(--muted); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
 .credential-details strong { color: var(--text); font-size: 11px; font-weight: 600; }
+.credential-preview { display: block; margin-top: 20px; overflow: hidden; border: 1px solid var(--border); border-radius: 10px; background: #f7fbfe; }
+.credential-preview img { display: block; width: 100%; height: 210px; object-fit: contain; }
+.credential-preview span { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 11px; border-top: 1px solid var(--border); color: var(--credential-accent); font-size: 11px; font-weight: 600; }
+.credential-preview:hover span { text-decoration: underline; }
 .editable-grid { display: grid; grid-template-columns: repeat(5,1fr); margin-top: 65px; border: 1px solid var(--border); }
 .editable-card { min-height: 130px; padding: 20px; border-right: 1px solid var(--border); }
 .editable-card:last-child { border-right: 0; }

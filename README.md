@@ -5,7 +5,7 @@ A responsive personal portfolio built with React and Vite.
 ## What is included
 
 - Home, skills, education, credentials, and contact sections
-- TESDA National Certificate II and cybersecurity webinar participation
+- TESDA National Certificate II and cybersecurity webinar participation, with privacy-redacted certificate previews
 - Three project pages with static interface mockups
 - Responsive navigation and page transitions
 - Reduced-motion support
