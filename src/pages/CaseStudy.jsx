@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import ProjectMockup from '../components/ProjectMockup'
@@ -117,17 +117,6 @@ export default function CaseStudy() {
             <div><span>Planned application stack (not implemented)</span><div className="tech-list">{project.plannedStack.map(tag => <span key={tag}>{tag}</span>)}</div></div>
           </div>
           <div className="development-role"><span>My role</span><p>{project.role}</p><p>The preview uses illustrative screen data. Authentication, saved records, and backend processing are not connected.</p></div>
-        </div>
-      </section>
-
-      <section className="case-status">
-        <div className="container status-row">
-          <div><span>Project status</span><strong>{project.status}</strong></div>
-          <p>This page shows a static interface preview, not a completed or working application.</p>
-          <div className="status-links">
-            <a href={project.sourceUrl} target="_blank" rel="noreferrer"><ExternalLink size={16}/> Portfolio repository (interface previews)</a>
-            <span>Standalone application demo not available</span>
-          </div>
         </div>
       </section>
 

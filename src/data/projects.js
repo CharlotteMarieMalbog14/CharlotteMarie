@@ -13,7 +13,6 @@ export const projects = [
     previewStack: ['React', 'Vite', 'JavaScript', 'CSS', 'Framer Motion'],
     plannedStack: ['Python', 'Django', 'MySQL'],
     role: 'Planned the problem and features, made interface design decisions, and implemented the static React/Vite preview shown here. Django and MySQL are planned for a future version; no backend is included in this repository.',
-    sourceUrl: 'https://github.com/CharlotteMarieMalbog14/CharlotteMarie',
   },
   {
     id: 'nexahr',
@@ -29,7 +28,6 @@ export const projects = [
     previewStack: ['React', 'Vite', 'JavaScript', 'CSS', 'Framer Motion'],
     plannedStack: ['Python', 'Django', 'MySQL'],
     role: 'Planned the problem and features, made interface design decisions, and implemented the static React/Vite preview shown here. Django and MySQL are planned for a future version; no backend is included in this repository.',
-    sourceUrl: 'https://github.com/CharlotteMarieMalbog14/CharlotteMarie',
   },
   {
     id: 'medisched',
@@ -45,6 +43,5 @@ export const projects = [
     previewStack: ['React', 'Vite', 'JavaScript', 'CSS', 'Framer Motion'],
     plannedStack: ['Python', 'Django', 'MySQL'],
     role: 'Planned the problem and features, made interface design decisions, and implemented the static React/Vite preview shown here. Django and MySQL are planned for a future version; no backend is included in this repository.',
-    sourceUrl: 'https://github.com/CharlotteMarieMalbog14/CharlotteMarie',
   },
 ]
